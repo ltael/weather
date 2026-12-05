@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Горизонт — прогноз погоды</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>Горизонт</h1><button id="refresh" type="button" disabled>Обновить</button></header>
+    <nav id="places" aria-label="Сохранённые локации" hidden></nav>
+    <section class="forecast" aria-labelledby="location">
+      <h2 id="location">Прогноз погоды</h2>
+      <p id="status" role="status"></p>
+      <div id="weather"></div>
+    </section>
+    <form id="city-form" novalidate>
+      <h2 id="form-title">Добавить город</h2>
+      <label for="city">Название города</label>
+      <div class="search">
+        <input id="city" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="city-error">
+        <ul id="suggestions" role="listbox" aria-label="Найденные города" hidden></ul>
+        <button type="submit">Добавить</button>
+      </div>
+      <p id="city-error" role="status"></p>
+    </form>
+    <footer>Данные о погоде предоставлены <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
+  </main>
+</body>
+</html>
